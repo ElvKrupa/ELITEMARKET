@@ -7,23 +7,52 @@
 
 <title>ÉLITE MARKET — Luxury Food</title>
 
-<!-- EXTERNAL FAVICON -->
-<link rel="icon" type="image/png" href="https://elite-market.com/favicon.png">
-<link rel="shortcut icon" href="https://elite-market.com/favicon.png">
-<link rel="apple-touch-icon" href="https://elite-market.com/favicon.png">
-
+<link rel="icon" href="https://elite-market.com/favicon.png">
 <meta name="theme-color" content="#11110f">
-<meta name="description" content="ÉLITE MARKET — магазин премиальных продуктов и деликатесов с доставкой.">
+<meta name="description" content="ÉLITE MARKET — магазин премиальных продуктов и деликатесов.">
 
-<!-- EXTERNAL CSS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
+<!-- WELCOME MODAL -->
+<div class="welcome-overlay" id="welcomeModal">
+  <div class="welcome-modal">
+
+    <div class="welcome-decoration">✦</div>
+
+    <div class="welcome-logo">ÉLITE</div>
+    <div class="welcome-subtitle">LUXURY FOOD COLLECTION</div>
+
+    <div class="welcome-line"></div>
+
+    <h1>Добро пожаловать<br>в мир исключительного вкуса</h1>
+
+    <p>
+      Откройте для себя коллекцию изысканных продуктов,
+      редких деликатесов и гастрономических удовольствий.
+      Искусство наслаждаться начинается здесь.
+    </p>
+
+    <button class="welcome-button" onclick="closeWelcome()">
+      ВОЙТИ В МИР ÉLITE <span>→</span>
+    </button>
+
+    <div class="welcome-footer">
+      THE ART OF FINE FOOD
+    </div>
+
+  </div>
+</div>
+
+<!-- HEADER -->
 <header>
-  <div class="logo">ÉLITE</div>
+  <a href="#home" class="logo">ÉLITE</a>
 
   <nav>
     <a href="#home">ГЛАВНАЯ</a>
@@ -37,79 +66,116 @@
   </button>
 </header>
 
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-content">
     <small>THE ART OF FINE FOOD</small>
-    <h1>Искусство наслаждаться вкусом</h1>
+
+    <h1>Искусство<br>наслаждаться вкусом</h1>
+
     <p>
       Откройте мир изысканных продуктов со всего мира.
       Только исключительное качество, редкие деликатесы
       и премиальный сервис доставки.
     </p>
+
     <a href="#products" class="gold-button">
       ОТКРЫТЬ КАТАЛОГ
     </a>
   </div>
+
+  <div class="hero-label">
+    <span>EST. 2026</span>
+    <span>PREMIUM QUALITY</span>
+  </div>
 </section>
 
+<!-- CATEGORIES -->
 <section class="section" id="categories">
+
   <div class="section-heading">
     <small>НАШ МИР</small>
     <h2>Коллекция вкусов</h2>
+    <div class="heading-line"></div>
   </div>
 
   <div class="categories">
+
     <a href="#products" class="category"
-      style="background-image:url('https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=700')">
+    style="background-image:url('https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=700')">
       <span>Деликатесы</span>
     </a>
 
     <a href="#products" class="category"
-      style="background-image:url('https://images.unsplash.com/photo-1452195100486-9cc805987862?w=700')">
+    style="background-image:url('https://images.unsplash.com/photo-1452195100486-9cc805987862?w=700')">
       <span>Сыры</span>
     </a>
 
     <a href="#products" class="category"
-      style="background-image:url('https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=700')">
+    style="background-image:url('https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=700')">
       <span>Морепродукты</span>
     </a>
 
     <a href="#products" class="category"
-      style="background-image:url('https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=700')">
+    style="background-image:url('https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=700')">
       <span>Фрукты</span>
     </a>
+
   </div>
 </section>
 
-<section class="section" id="products">
+<!-- PRODUCTS -->
+<section class="section products-section" id="products">
+
   <div class="section-heading">
     <small>EXCLUSIVE SELECTION</small>
     <h2>Избранные продукты</h2>
+    <div class="heading-line"></div>
   </div>
 
   <div class="products" id="productList"></div>
+
 </section>
 
+<!-- DELIVERY -->
 <section class="delivery" id="delivery">
+
+  <small>EXCLUSIVE SERVICE</small>
+
   <h2>Luxury delivery</h2>
+
   <p>
     Ваши любимые деликатесы — прямо к вашей двери.<br>
     Бережная упаковка, качество и внимание к каждой детали.
   </p>
-  <a href="#products" class="gold-button">ВЫБРАТЬ ПРОДУКТЫ</a>
+
+  <a href="#products" class="gold-button">
+    ВЫБРАТЬ ПРОДУКТЫ
+  </a>
+
 </section>
 
+<!-- FOOTER -->
 <footer>
   <div class="logo">ÉLITE MARKET</div>
+
   <p>Искусство премиального вкуса.</p>
-  <p style="margin-top:15px;color:#888">
+
+  <div class="footer-line"></div>
+
+  <p class="copyright">
     © 2026 ÉLITE MARKET. Все права защищены.
   </p>
 </footer>
 
-<div class="cart-panel" id="cart">
+<!-- CART -->
+<div class="cart-panel" id="cart" onclick="if(event.target === this) closeCart()">
+
   <div class="cart-content">
+
     <button class="close" onclick="closeCart()">×</button>
+
+    <div class="cart-label">YOUR SELECTION</div>
     <h2>Ваша корзина</h2>
 
     <div id="cartItems"></div>
@@ -123,19 +189,45 @@
     </button>
 
     <form class="checkout-form" id="checkoutForm">
+
       <h3>Данные доставки</h3>
+
       <input required placeholder="Ваше имя">
       <input required type="tel" placeholder="Телефон">
       <input required placeholder="Адрес доставки">
       <textarea placeholder="Комментарий к заказу"></textarea>
+
       <button class="checkout" type="submit">
         ПОДТВЕРДИТЬ ЗАКАЗ
       </button>
+
     </form>
+
   </div>
 </div>
 
 <script>
+
+// WELCOME MODAL
+
+const welcomeModal = document.getElementById("welcomeModal");
+
+function closeWelcome() {
+  welcomeModal.classList.add("welcome-hidden");
+
+  localStorage.setItem("eliteVisited", "true");
+
+  setTimeout(() => {
+    welcomeModal.style.display = "none";
+  }, 700);
+}
+
+if (localStorage.getItem("eliteVisited")) {
+  welcomeModal.style.display = "none";
+}
+
+// PRODUCTS
+
 const products = [
   {
     name: "Черная икра",
@@ -200,18 +292,27 @@ let cart = [];
 function renderProducts() {
   document.getElementById("productList").innerHTML =
     products.map((p, i) => `
-      <div class="product">
-        <img src="${p.image}" alt="${p.name}">
+      <article class="product">
+
+        <div class="product-image">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+        </div>
+
         <div class="product-info">
           <small>${p.category}</small>
           <h3>${p.name}</h3>
           <p>${p.description}</p>
-          <div class="price">${p.price.toLocaleString("ru-RU")} ₴</div>
+
+          <div class="price">
+            ${p.price.toLocaleString("ru-RU")} ₴
+          </div>
+
           <button class="add-button" onclick="addToCart(${i})">
-            ДОБАВИТЬ В КОРЗИНУ
+            ДОБАВИТЬ В КОРЗИНУ +
           </button>
         </div>
-      </div>
+
+      </article>
     `).join("");
 }
 
@@ -228,27 +329,33 @@ function addToCart(index) {
 }
 
 function updateCart() {
+
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
   document.getElementById("count").textContent = count;
+
   document.getElementById("total").textContent =
     total.toLocaleString("ru-RU");
 
   document.getElementById("cartItems").innerHTML =
     cart.length ? cart.map((item, i) => `
       <div class="cart-item">
+
         <div>
           <strong>${item.name}</strong>
           <p>${item.price.toLocaleString("ru-RU")} ₴ × ${item.quantity}</p>
         </div>
-        <div>
+
+        <div class="quantity">
           <button onclick="changeQuantity(${i}, -1)">−</button>
           ${item.quantity}
           <button onclick="changeQuantity(${i}, 1)">+</button>
         </div>
+
       </div>
     `).join("") : "<p>Ваша корзина пока пуста.</p>";
 }
@@ -265,10 +372,12 @@ function changeQuantity(index, amount) {
 
 function openCart() {
   document.getElementById("cart").style.display = "flex";
+  document.body.classList.add("no-scroll");
 }
 
 function closeCart() {
   document.getElementById("cart").style.display = "none";
+  document.body.classList.remove("no-scroll");
 }
 
 function showCheckout() {
@@ -281,6 +390,7 @@ function showCheckout() {
 }
 
 document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+
   e.preventDefault();
 
   const order = cart.map(item =>
@@ -292,18 +402,36 @@ document.getElementById("checkoutForm").addEventListener("submit", function(e) {
     order +
     "\n\nСумма: " +
     document.getElementById("total").textContent +
-    " ₴\n\nЭто демонстрационный заказ. Для реального приёма заказов нужно подключить сервер."
+    " ₴\n\nЭто демонстрационный заказ. Для реального приёма заказов необходимо подключить сервер."
   );
 
   cart = [];
+
   updateCart();
   closeCart();
+
   this.reset();
   this.style.display = "none";
+
+});
+
+// ESCAPE
+
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "Escape") {
+    closeCart();
+
+    if (!localStorage.getItem("eliteVisited")) {
+      closeWelcome();
+    }
+  }
+
 });
 
 renderProducts();
 updateCart();
+
 </script>
 
 </body>
