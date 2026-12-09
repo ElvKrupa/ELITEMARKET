@@ -28,14 +28,14 @@ body.no-scroll {
   overflow: hidden;
 }
 
-/* =========================
+/* =================================
    WELCOME MODAL
-========================= */
+================================= */
 
 .welcome-overlay {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 99999;
 
   display: flex;
   justify-content: center;
@@ -43,16 +43,15 @@ body.no-scroll {
 
   padding: 20px;
 
-  background: rgba(9, 9, 8, 0.78);
+  background: rgba(8, 8, 7, .80);
+
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 
   opacity: 1;
   visibility: visible;
 
-  transition:
-    opacity .7s ease,
-    visibility .7s ease;
+  transition: opacity .7s ease, visibility .7s ease;
 }
 
 .welcome-overlay.welcome-hidden {
@@ -63,74 +62,65 @@ body.no-scroll {
 
 .welcome-modal {
   position: relative;
+
   width: min(580px, 100%);
 
-  padding: 65px 55px 45px;
+  padding: 65px 45px 45px;
 
   text-align: center;
 
-  background:
-    linear-gradient(
-      145deg,
-      #22221e,
-      #11110f 65%,
-      #191814
-    );
+  background: linear-gradient(
+    145deg,
+    #25241f,
+    #11110f 65%,
+    #191814
+  );
 
-  border: 1px solid rgba(197, 164, 109, .55);
+  border: 1px solid rgba(197, 164, 109, .6);
 
   box-shadow:
-    0 30px 100px rgba(0, 0, 0, .55),
-    inset 0 0 50px rgba(197, 164, 109, .035);
+    0 30px 100px rgba(0,0,0,.6),
+    inset 0 0 40px rgba(197,164,109,.04);
 
-  transform: translateY(25px) scale(.97);
-  opacity: 0;
-
-  animation: welcomeAppear 1s .15s forwards;
+  animation: modalAppear 1s ease forwards;
 }
 
 .welcome-modal::before {
   content: "";
+
   position: absolute;
   inset: 9px;
 
-  border: 1px solid rgba(197, 164, 109, .18);
+  border: 1px solid rgba(197,164,109,.2);
 
   pointer-events: none;
 }
 
-.welcome-modal::after {
-  content: "";
-  position: absolute;
+@keyframes modalAppear {
 
-  width: 65px;
-  height: 1px;
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
 
-  background: var(--gold);
-
-  top: -1px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-@keyframes welcomeAppear {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+
 }
 
 .welcome-decoration {
   color: var(--gold);
-  font-size: 25px;
+  font-size: 28px;
   margin-bottom: 18px;
 }
 
 .welcome-logo {
   font-family: 'Playfair Display', serif;
+  color: var(--gold);
   font-size: 48px;
   letter-spacing: 10px;
-  color: var(--gold);
   padding-left: 10px;
 }
 
@@ -149,10 +139,10 @@ body.no-scroll {
 }
 
 .welcome-modal h1 {
-  color: #fff;
   font-family: 'Playfair Display', serif;
+  color: white;
+  font-size: 37px;
   font-weight: 400;
-  font-size: clamp(29px, 5vw, 40px);
   line-height: 1.3;
   margin-bottom: 22px;
 }
@@ -162,19 +152,18 @@ body.no-scroll {
   font-size: 12px;
   line-height: 2;
   font-weight: 300;
-  max-width: 390px;
+  max-width: 400px;
   margin: 0 auto;
 }
 
 .welcome-button {
-  position: relative;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 
   margin-top: 38px;
-  padding: 17px 32px;
+  padding: 17px 30px;
 
   background: var(--gold);
   border: 1px solid var(--gold);
@@ -187,8 +176,6 @@ body.no-scroll {
   letter-spacing: 2px;
 
   cursor: pointer;
-  overflow: hidden;
-
   transition: .4s;
 }
 
@@ -199,7 +186,7 @@ body.no-scroll {
 
 .welcome-button span {
   font-size: 18px;
-  transition: transform .3s;
+  transition: .3s;
 }
 
 .welcome-button:hover span {
@@ -213,13 +200,15 @@ body.no-scroll {
   letter-spacing: 4px;
 }
 
-/* =========================
+
+/* =================================
    HEADER
-========================= */
+================================= */
 
 header {
-  background: #11110f;
+  background: var(--black);
   color: white;
+
   padding: 22px 7%;
 
   display: flex;
@@ -263,11 +252,17 @@ nav a:hover {
   cursor: pointer;
   font-family: inherit;
   font-weight: 600;
+  transition: .3s;
 }
 
-/* =========================
+.cart-button:hover {
+  background: white;
+}
+
+
+/* =================================
    HERO
-========================= */
+================================= */
 
 .hero {
   min-height: 570px;
@@ -310,14 +305,19 @@ nav a:hover {
 .gold-button {
   display: inline-block;
   margin-top: 30px;
+
   background: var(--gold);
   color: #111;
+
   padding: 17px 32px;
+
   border: none;
   text-decoration: none;
   cursor: pointer;
+
   font-family: inherit;
   letter-spacing: 1px;
+
   transition: .3s;
 }
 
@@ -325,9 +325,10 @@ nav a:hover {
   background: white;
 }
 
-/* =========================
+
+/* =================================
    SECTIONS
-========================= */
+================================= */
 
 .section {
   padding: 85px 7%;
@@ -357,9 +358,10 @@ nav a:hover {
   margin: 22px auto 0;
 }
 
-/* =========================
+
+/* =================================
    CATEGORIES
-========================= */
+================================= */
 
 .categories {
   display: grid;
@@ -369,12 +371,15 @@ nav a:hover {
 
 .category {
   height: 220px;
+
   background-size: cover;
   background-position: center;
+
   position: relative;
 
   display: flex;
   align-items: end;
+
   padding: 22px;
 
   color: white;
@@ -386,12 +391,20 @@ nav a:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent, rgba(0,0,0,.8));
+
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,.8)
+  );
+
   transition: .4s;
 }
 
 .category:hover::before {
-  background: linear-gradient(transparent, rgba(0,0,0,.95));
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,.95)
+  );
 }
 
 .category span {
@@ -400,9 +413,10 @@ nav a:hover {
   font-size: 23px;
 }
 
-/* =========================
+
+/* =================================
    PRODUCTS
-========================= */
+================================= */
 
 .products {
   display: grid;
@@ -424,6 +438,7 @@ nav a:hover {
   width: 100%;
   height: 230px;
   object-fit: cover;
+  display: block;
 }
 
 .product-info {
@@ -458,12 +473,16 @@ nav a:hover {
   width: 100%;
   margin-top: 17px;
   padding: 13px;
+
   background: #171714;
   color: white;
+
   border: none;
   cursor: pointer;
+
   font-family: inherit;
   letter-spacing: 1px;
+
   transition: .3s;
 }
 
@@ -472,9 +491,10 @@ nav a:hover {
   color: #111;
 }
 
-/* =========================
+
+/* =================================
    DELIVERY
-========================= */
+================================= */
 
 .delivery {
   background: #171714;
@@ -496,9 +516,10 @@ nav a:hover {
   line-height: 1.8;
 }
 
-/* =========================
+
+/* =================================
    FOOTER
-========================= */
+================================= */
 
 footer {
   background: #0c0c0b;
@@ -523,24 +544,45 @@ footer .logo {
   color: #888;
 }
 
-/* =========================
+
+/* =================================
    CART
-========================= */
+================================= */
 
 .cart-panel {
   display: none;
+
   position: fixed;
   inset: 0;
-  background: #0009;
-  z-index: 20;
+
+  background: rgba(0,0,0,.65);
+
+  z-index: 1000;
+
   justify-content: flex-end;
 }
 
 .cart-content {
   background: white;
+
   width: min(430px, 100%);
+  height: 100%;
+
   padding: 30px;
+
   overflow-y: auto;
+
+  animation: cartAppear .3s ease;
+}
+
+@keyframes cartAppear {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .cart-content h2 {
@@ -548,20 +590,43 @@ footer .logo {
   margin-bottom: 25px;
 }
 
+.cart-label {
+  color: #a58a5c;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
 .close {
   float: right;
   border: none;
   background: none;
-  font-size: 25px;
+  font-size: 28px;
   cursor: pointer;
 }
 
 .cart-item {
   padding: 15px 0;
   border-bottom: 1px solid #ddd;
+
   display: flex;
   justify-content: space-between;
+  align-items: center;
+
   gap: 10px;
+}
+
+.cart-item p {
+  font-size: 12px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .quantity button {
@@ -581,10 +646,20 @@ footer .logo {
   width: 100%;
   margin-top: 20px;
   padding: 16px;
+
   background: var(--gold);
   border: none;
+
   cursor: pointer;
   font-weight: 600;
+
+  font-family: inherit;
+  transition: .3s;
+}
+
+.checkout:hover {
+  background: #11110f;
+  color: white;
 }
 
 .checkout-form {
@@ -592,20 +667,34 @@ footer .logo {
   margin-top: 25px;
 }
 
+.checkout-form h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 15px;
+}
+
 .checkout-form input,
 .checkout-form textarea {
   width: 100%;
   padding: 13px;
   margin: 7px 0;
+
   border: 1px solid #ddd;
+
   font-family: inherit;
 }
 
-/* =========================
+.checkout-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+
+/* =================================
    RESPONSIVE
-========================= */
+================================= */
 
 @media(max-width: 900px) {
+
   .products {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -617,15 +706,39 @@ footer .logo {
   nav {
     display: none;
   }
+
 }
 
 @media(max-width: 500px) {
+
+  header {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .cart-button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
   .products {
     grid-template-columns: 1fr;
   }
 
   .categories {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .category {
+    height: 170px;
+    padding: 14px;
+  }
+
+  .category span {
+    font-size: 18px;
   }
 
   .hero {
@@ -637,7 +750,7 @@ footer .logo {
   }
 
   .welcome-modal {
-    padding: 55px 25px 35px;
+    padding: 50px 22px 35px;
   }
 
   .welcome-logo {
@@ -650,18 +763,33 @@ footer .logo {
     letter-spacing: 3px;
   }
 
+  .welcome-modal h1 {
+    font-size: 27px;
+  }
+
   .welcome-modal p {
     font-size: 11px;
   }
 
   .welcome-button {
-    padding: 16px 20px;
+    padding: 15px 18px;
     font-size: 9px;
     gap: 10px;
   }
+
+  .cart-content {
+    padding: 22px;
+  }
+
 }
 
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
 @media(prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -669,4 +797,5 @@ footer .logo {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+
 }
