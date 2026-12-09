@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLITE MARKET — Luxury Food</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --black: #11110f;
+  --gold: #c5a46d;
+  --cream: #f7f4ed;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'Montserrat', sans-serif;
+}
+
+header {
+  background: #11110f;
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 29px;
+  letter-spacing: 4px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.cart-button {
+  background: var(--gold);
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.15)),
+    url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1800')
+    center/cover;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero small {
+  color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.hero p {
+  line-height: 1.8;
+  color: #ddd;
+  max-width: 470px;
+}
+
+.gold-button {
+  display: inline-block;
+  margin-top: 30px;
+  background: var(--gold);
+  color: #111;
+  padding: 17px 32px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.gold-button:hover {
+  background: white;
+}
+
+.section {
+  padding: 85px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  color: #a58a5c;
+  letter-spacing: 4px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-top: 12px;
+  font-weight: 400;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: end;
+  padding: 22px;
+  color: white;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.category::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.8));
+}
+
+.category span {
+  position: relative;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.product {
+  background: white;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #00000012;
+}
+
+.product img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 22px;
+}
+
+.product-info small {
+  color: #a58a5c;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin: 12px 0;
+  font-weight: 500;
+}
+
+.product-info p {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.add-button {
+  width: 100%;
+  margin-top: 17px;
+  padding: 13px;
+  background: #171714;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 1px;
+}
+
+.add-button:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.delivery {
+  background: #171714;
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.delivery h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.delivery p {
+  margin-top: 18px;
+  color: #ccc;
+  line-height: 1.8;
+}
+
+footer {
+  background: #0c0c0b;
+  color: white;
+  text-align: center;
+  padding: 35px;
+}
+
+footer .logo {
+  margin-bottom: 15px;
+}
+
+.cart-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 20;
+  justify-content: flex-end;
+}
+
+.cart-content {
+  background: white;
+  width: min(430px, 100%);
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.cart-content h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 25px;
+}
+
+.close {
+  float: right;
+  border: none;
+  background: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.cart-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.total {
+  font-size: 20px;
+  margin-top: 25px;
+  font-weight: 600;
+}
+
+.checkout {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.checkout-form {
+  display: none;
+  margin-top: 25px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #ddd;
+  font-family: inherit;
+}
+
+@media(max-width: 900px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  nav { display: none; }
+}
+
+@media(max-width: 500px) {
+  .products { grid-template-columns: 1fr; }
+  .categories { grid-template-columns: 1fr 1fr; }
+  .hero { min-height: 480px; }
+  .section-heading h2 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ÉLITE</div>
+
+  <nav>
+    <a href="#home">ГЛАВНАЯ</a>
+    <a href="#categories">КАТАЛОГ</a>
+    <a href="#products">МАГАЗИН</a>
+    <a href="#delivery">ДОСТАВКА</a>
+  </nav>
+
+  <button class="cart-button" onclick="openCart()">
+    КОРЗИНА (<span id="count">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <small>THE ART OF FINE FOOD</small>
+    <h1>Искусство наслаждаться вкусом</h1>
+    <p>
+      Откройте мир изысканных продуктов со всего мира.
+      Только исключительное качество, редкие деликатесы
+      и премиальный сервис доставки.
+    </p>
+    <a href="#products" class="gold-button">
+      ОТКРЫТЬ КАТАЛОГ
+    </a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <small>НАШ МИР</small>
+    <h2>Коллекция вкусов</h2>
+  </div>
+
+  <div class="categories">
+    <a href="#products" class="category"
+      style="background-image:url('https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=700')">
+      <span>Деликатесы</span>
+    </a>
+
+    <a href="#products" class="category"
+      style="background-image:url('https://images.unsplash.com/photo-1452195100486-9cc805987862?w=700')">
+      <span>Сыры</span>
+    </a>
+
+    <a href="#products" class="category"
+      style="background-image:url('https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=700')">
+      <span>Морепродукты</span>
+    </a>
+
+    <a href="#products" class="category"
+      style="background-image:url('https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=700')">
+      <span>Фрукты</span>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-heading">
+    <small>EXCLUSIVE SELECTION</small>
+    <h2>Избранные продукты</h2>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="delivery" id="delivery">
+  <h2>Luxury delivery</h2>
+  <p>
+    Ваши любимые деликатесы — прямо к вашей двери.<br>
+    Бережная упаковка, качество и внимание к каждой детали.
+  </p>
+  <a href="#products" class="gold-button">ВЫБРАТЬ ПРОДУКТЫ</a>
+</section>
+
+<footer>
+  <div class="logo">ÉLITE MARKET</div>
+  <p>Искусство премиального вкуса.</p>
+  <p style="margin-top:15px;color:#888">
+    © 2026 ÉLITE MARKET. Все права защищены.
+  </p>
+</footer>
+
+<div class="cart-panel" id="cart">
+  <div class="cart-content">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Ваша корзина</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total">
+      Итого: <span id="total">0</span> ₴
+    </div>
+
+    <button class="checkout" onclick="showCheckout()">
+      ОФОРМИТЬ ЗАКАЗ
+    </button>
+
+    <form class="checkout-form" id="checkoutForm">
+      <h3>Данные доставки</h3>
+      <input required placeholder="Ваше имя">
+      <input required type="tel" placeholder="Телефон">
+      <input required placeholder="Адрес доставки">
+      <textarea placeholder="Комментарий к заказу"></textarea>
+      <button class="checkout" type="submit">
+        ПОДТВЕРДИТЬ ЗАКАЗ
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    name: "Черная икра",
+    description: "Премиальный деликатес, 50 г",
+    price: 3200,
+    category: "DELICATESSEN",
+    image: "https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=600"
+  },
+  {
+    name: "Французский сыр",
+    description: "Выдержанный сыр, 200 г",
+    price: 850,
+    category: "CHEESE COLLECTION",
+    image: "https://images.unsplash.com/photo-1452195100486-9cc805987862?w=600"
+  },
+  {
+    name: "Свежие морепродукты",
+    description: "Премиальная подборка, 500 г",
+    price: 1450,
+    category: "SEAFOOD",
+    image: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=600"
+  },
+  {
+    name: "Экзотические фрукты",
+    description: "Авторский фруктовый набор",
+    price: 1100,
+    category: "FRUIT COLLECTION",
+    image: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600"
+  },
+  {
+    name: "Премиальный шоколад",
+    description: "Натуральный шоколад, 100 г",
+    price: 490,
+    category: "SWEETS",
+    image: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=600"
+  },
+  {
+    name: "Трюфель",
+    description: "Гастрономический деликатес",
+    price: 2400,
+    category: "GOURMET",
+    image: "https://images.unsplash.com/photo-1504545102780-26774c1bb073?w=600"
+  },
+  {
+    name: "Оливковое масло",
+    description: "Extra Virgin, 500 мл",
+    price: 720,
+    category: "GOURMET",
+    image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
+  },
+  {
+    name: "Ореховый микс",
+    description: "Премиальная коллекция, 300 г",
+    price: 560,
+    category: "COLLECTION",
+    image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=600"
+  }
+];
+
+let cart = [];
+
+function renderProducts() {
+  document.getElementById("productList").innerHTML =
+    products.map((p, i) => `
+      <div class="product">
+        <img src="${p.image}" alt="${p.name}">
+        <div class="product-info">
+          <small>${p.category}</small>
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <div class="price">${p.price.toLocaleString("ru-RU")} ₴</div>
+          <button class="add-button" onclick="addToCart(${i})">
+            ДОБАВИТЬ В КОРЗИНУ
+          </button>
+        </div>
+      </div>
+    `).join("");
+}
+
+function addToCart(index) {
+  const existing = cart.find(item => item.index === index);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({...products[index], index, quantity: 1});
+  }
+
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("count").textContent = count;
+  document.getElementById("total").textContent =
+    total.toLocaleString("ru-RU");
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length ? cart.map((item, i) => `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong>
+          <p>${item.price.toLocaleString("ru-RU")} ₴ × ${item.quantity}</p>
+        </div>
+        <div>
+          <button onclick="changeQuantity(${i}, -1)">−</button>
+          ${item.quantity}
+          <button onclick="changeQuantity(${i}, 1)">+</button>
+        </div>
+      </div>
+    `).join("") : "<p>Ваша корзина пока пуста.</p>";
+}
+
+function changeQuantity(index, amount) {
+  cart[index].quantity += amount;
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cart").style.display = "flex";
+}
+
+function closeCart() {
+  document.getElementById("cart").style.display = "none";
+}
+
+function showCheckout() {
+  if (!cart.length) {
+    alert("Сначала добавьте товары в корзину.");
+    return;
+  }
+
+  document.getElementById("checkoutForm").style.display = "block";
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const order = cart.map(item =>
+    `${item.name} — ${item.quantity} шт.`
+  ).join("\n");
+
+  alert(
+    "Спасибо за заказ!\n\n" +
+    order +
+    "\n\nСумма: " +
+    document.getElementById("total").textContent +
+    " ₴\n\nЭто демонстрационный заказ. Для реального приёма заказов нужно подключить сервер."
+  );
+
+  cart = [];
+  updateCart();
+  closeCart();
+  this.reset();
+  this.style.display = "none";
+});
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
