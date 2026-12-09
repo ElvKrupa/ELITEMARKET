@@ -7,8 +7,6 @@
 
 <title>ÉLITE MARKET — Luxury Food</title>
 
-<link rel="icon" href="https://elite-market.com/favicon.png">
-
 <meta name="theme-color" content="#11110f">
 <meta name="description" content="ÉLITE MARKET — магазин премиальных продуктов и деликатесов.">
 
@@ -128,30 +126,22 @@
 
     <a href="#products" class="category"
     style="background-image:url('https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=700')">
-
       <span>Деликатесы</span>
-
     </a>
 
     <a href="#products" class="category"
     style="background-image:url('https://images.unsplash.com/photo-1452195100486-9cc805987862?w=700')">
-
       <span>Сыры</span>
-
     </a>
 
     <a href="#products" class="category"
     style="background-image:url('https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=700')">
-
       <span>Морепродукты</span>
-
     </a>
 
     <a href="#products" class="category"
     style="background-image:url('https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=700')">
-
       <span>Фрукты</span>
-
     </a>
 
   </div>
@@ -217,8 +207,7 @@
 
 <!-- CART -->
 
-<div class="cart-panel" id="cart"
-onclick="if(event.target === this) closeCart()">
+<div class="cart-panel" id="cart">
 
   <div class="cart-content">
 
@@ -242,13 +231,13 @@ onclick="if(event.target === this) closeCart()">
 
       <h3>Данные доставки</h3>
 
-      <input required placeholder="Ваше имя">
+      <input required name="name" placeholder="Ваше имя">
 
-      <input required type="tel" placeholder="Телефон">
+      <input required name="phone" type="tel" placeholder="Телефон">
 
-      <input required placeholder="Адрес доставки">
+      <input required name="address" placeholder="Адрес доставки">
 
-      <textarea placeholder="Комментарий к заказу"></textarea>
+      <textarea name="comment" placeholder="Комментарий к заказу"></textarea>
 
       <button class="checkout" type="submit">
         ПОДТВЕРДИТЬ ЗАКАЗ
@@ -263,9 +252,9 @@ onclick="if(event.target === this) closeCart()">
 
 <script>
 
-// =========================
+// ==================================
 // WELCOME MODAL
-// =========================
+// ==================================
 
 const welcomeModal = document.getElementById("welcomeModal");
 
@@ -279,11 +268,11 @@ function closeWelcome() {
 
   setTimeout(() => {
     welcomeModal.style.display = "none";
-  }, 750);
+  }, 700);
 
 }
 
-if (localStorage.getItem("eliteVisited")) {
+if (localStorage.getItem("eliteVisited") === "true") {
 
   welcomeModal.style.display = "none";
 
@@ -294,9 +283,9 @@ if (localStorage.getItem("eliteVisited")) {
 }
 
 
-// =========================
+// ==================================
 // PRODUCTS
-// =========================
+// ==================================
 
 const products = [
 
@@ -368,6 +357,11 @@ const products = [
 
 let cart = [];
 
+
+// ==================================
+// RENDER PRODUCTS
+// ==================================
+
 function renderProducts() {
 
   document.getElementById("productList").innerHTML =
@@ -377,13 +371,7 @@ function renderProducts() {
       <article class="product">
 
         <div class="product-image">
-
-          <img
-            src="${p.image}"
-            alt="${p.name}"
-            loading="lazy"
-          >
-
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
         </div>
 
         <div class="product-info">
@@ -411,6 +399,10 @@ function renderProducts() {
 }
 
 
+// ==================================
+// ADD TO CART
+// ==================================
+
 function addToCart(index) {
 
   const existing = cart.find(item => item.index === index);
@@ -433,6 +425,10 @@ function addToCart(index) {
 
 }
 
+
+// ==================================
+// UPDATE CART
+// ==================================
 
 function updateCart() {
 
@@ -482,6 +478,10 @@ function updateCart() {
 }
 
 
+// ==================================
+// CHANGE QUANTITY
+// ==================================
+
 function changeQuantity(index, amount) {
 
   cart[index].quantity += amount;
@@ -495,9 +495,9 @@ function changeQuantity(index, amount) {
 }
 
 
-// =========================
-// CART
-// =========================
+// ==================================
+// OPEN / CLOSE CART
+// ==================================
 
 function openCart() {
 
@@ -507,7 +507,6 @@ function openCart() {
 
 }
 
-
 function closeCart() {
 
   document.getElementById("cart").style.display = "none";
@@ -516,6 +515,21 @@ function closeCart() {
 
 }
 
+
+// Close cart by clicking outside
+
+document.getElementById("cart").addEventListener("click", function(e) {
+
+  if (e.target === this) {
+    closeCart();
+  }
+
+});
+
+
+// ==================================
+// CHECKOUT
+// ==================================
 
 function showCheckout() {
 
@@ -532,53 +546,55 @@ function showCheckout() {
 }
 
 
-// =========================
-// CHECKOUT
-// =========================
+// ==================================
+// SUBMIT ORDER
+// ==================================
 
-document.getElementById("checkoutForm").addEventListener(
-  "submit",
-  function(e) {
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
 
-    e.preventDefault();
+  e.preventDefault();
 
-    const order = cart.map(item =>
+  const formData = new FormData(this);
 
-      `${item.name} — ${item.quantity} шт.`
+  const name = formData.get("name");
+  const phone = formData.get("phone");
+  const address = formData.get("address");
+  const comment = formData.get("comment");
 
-    ).join("\n");
+  const order = cart.map(item =>
+    `${item.name} — ${item.quantity} шт.`
+  ).join("\n");
 
-    alert(
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
 
-      "Спасибо за заказ!\n\n" +
+  alert(
+    "Спасибо за заказ, " + name + "!\n\n" +
+    order +
+    "\n\nСумма: " + total.toLocaleString("ru-RU") + " ₴" +
+    "\nТелефон: " + phone +
+    "\nАдрес: " + address +
+    (comment ? "\nКомментарий: " + comment : "") +
+    "\n\nЭто демонстрационный заказ. Для реального приёма заказов необходимо подключить сервер."
+  );
 
-      order +
+  cart = [];
 
-      "\n\nСумма: " +
+  updateCart();
 
-      document.getElementById("total").textContent +
+  closeCart();
 
-      " ₴\n\nЭто демонстрационный заказ. Для реального приёма заказов необходимо подключить сервер."
+  this.reset();
 
-    );
+  this.style.display = "none";
 
-    cart = [];
-
-    updateCart();
-
-    closeCart();
-
-    this.reset();
-
-    this.style.display = "none";
-
-  }
-);
+});
 
 
-// =========================
-// ESCAPE
-// =========================
+// ==================================
+// ESCAPE KEY
+// ==================================
 
 document.addEventListener("keydown", function(e) {
 
@@ -586,7 +602,7 @@ document.addEventListener("keydown", function(e) {
 
     closeCart();
 
-    if (!localStorage.getItem("eliteVisited")) {
+    if (localStorage.getItem("eliteVisited") !== "true") {
       closeWelcome();
     }
 
@@ -595,9 +611,9 @@ document.addEventListener("keydown", function(e) {
 });
 
 
-// =========================
+// ==================================
 // INITIALIZATION
-// =========================
+// ==================================
 
 renderProducts();
 
